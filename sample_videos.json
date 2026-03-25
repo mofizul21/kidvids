@@ -1,0 +1,29 @@
+{
+  "videos": [
+    {
+      "id": "1",
+      "title": "Learn ABC - Letter A",
+      "youtubeUrl": "https://www.youtube.com/shorts/5qap5aO4R9w"
+    },
+    {
+      "id": "2",
+      "title": "Learn ABC - Letter B",
+      "youtubeUrl": "https://www.youtube.com/shorts/dQw4w9WgXcQ"
+    },
+    {
+      "id": "3",
+      "title": "Counting 1-2-3",
+      "youtubeUrl": "https://www.youtube.com/shorts/abc123xyz"
+    },
+    {
+      "id": "4",
+      "title": "Colors for Kids",
+      "youtubeUrl": "https://www.youtube.com/shorts/def456uvw"
+    },
+    {
+      "id": "5",
+      "title": "Animal Sounds",
+      "youtubeUrl": "https://www.youtube.com/shorts/ghi789rst"
+    }
+  ]
+}
