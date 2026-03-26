@@ -1,7 +1,14 @@
 {
   "permissions": {
     "allow": [
-      "Bash(flutter *)"
+      "Bash(flutter *)",
+      "Bash(mkdir *)",
+      "Bash(rm *)",
+      "Bash(dart *)",
+      "Bash(grep *)",
+      "Bash(find *)",
+      "Bash(xargs *)"
     ]
-  }
+  },
+  "$version": 3
 }

@@ -1,0 +1,59 @@
+{
+  "sample_videos": [
+    {
+      "id": "sample_1",
+      "title": "Fun Kids Video 1",
+      "youtubeUrl": "https://www.youtube.com/shorts/Hf4aN12FH2Q"
+    },
+    {
+      "id": "sample_2",
+      "title": "Fun Kids Video 2",
+      "youtubeUrl": "https://www.youtube.com/shorts/aNFliCNMhgg"
+    },
+    {
+      "id": "sample_3",
+      "title": "Fun Kids Video 3",
+      "youtubeUrl": "https://www.youtube.com/shorts/zXvjbiMkrS4"
+    },
+    {
+      "id": "sample_4",
+      "title": "Fun Kids Video 4",
+      "youtubeUrl": "https://www.youtube.com/shorts/NsU98S_LBLM"
+    },
+    {
+      "id": "sample_5",
+      "title": "Fun Kids Video 5",
+      "youtubeUrl": "https://www.youtube.com/shorts/TCY6p8ZO22s"
+    },
+    {
+      "id": "sample_6",
+      "title": "Fun Kids Video 6",
+      "youtubeUrl": "https://www.youtube.com/shorts/ql-8yJun8M4"
+    },
+    {
+      "id": "sample_7",
+      "title": "Fun Kids Video 7",
+      "youtubeUrl": "https://www.youtube.com/shorts/g963dS3swp0"
+    },
+    {
+      "id": "sample_8",
+      "title": "Fun Kids Video 8",
+      "youtubeUrl": "https://www.youtube.com/shorts/6bGSykuzO60"
+    },
+    {
+      "id": "sample_9",
+      "title": "Fun Kids Video 9",
+      "youtubeUrl": "https://www.youtube.com/shorts/h6Yw2W4LhKE"
+    },
+    {
+      "id": "sample_10",
+      "title": "Fun Kids Video 10",
+      "youtubeUrl": "https://www.youtube.com/shorts/tFcti_PemFA"
+    },
+    {
+      "id": "sample_11",
+      "title": "Fun Kids Video 11",
+      "youtubeUrl": "https://www.youtube.com/shorts/qYB4xVQzVLU"
+    }
+  ]
+}
