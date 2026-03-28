@@ -66,15 +66,35 @@ class _AddVideoScreenState extends State<AddVideoScreen> {
     final authProvider = context.read<AuthProvider>();
     final urls = _parseUrls(_urlController.text);
     
+    // Remove duplicates from input
+    final uniqueUrls = urls.toSet().toList();
+    if (uniqueUrls.length < urls.length) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('${urls.length - uniqueUrls.length} duplicate URL(s) removed from input'),
+            backgroundColor: Colors.orange,
+            duration: const Duration(seconds: 2),
+          ),
+        );
+      }
+    }
+
     int successCount = 0;
+    int duplicateCount = 0;
     int failCount = 0;
 
-    for (final url in urls) {
+    for (final url in uniqueUrls) {
       final success = await authProvider.addVideo(url);
       if (success) {
         successCount++;
       } else {
-        failCount++;
+        // Check if it's a duplicate error
+        if (authProvider.videosError?.contains('already been added') == true) {
+          duplicateCount++;
+        } else {
+          failCount++;
+        }
       }
     }
 
@@ -83,26 +103,37 @@ class _AddVideoScreenState extends State<AddVideoScreen> {
     });
 
     if (mounted) {
-      // Show result
+      // Show detailed result
       String message;
-      if (successCount > 0 && failCount == 0) {
+      Color backgroundColor;
+      
+      if (successCount > 0 && duplicateCount == 0 && failCount == 0) {
         message = '$successCount video(s) added successfully!';
+        backgroundColor = Colors.green;
+      } else if (successCount > 0 && duplicateCount > 0 && failCount == 0) {
+        message = '$successCount added, $duplicateCount duplicate(s) skipped';
+        backgroundColor = Colors.orange;
       } else if (successCount > 0 && failCount > 0) {
         message = '$successCount added, $failCount failed';
+        backgroundColor = Colors.orange;
+      } else if (duplicateCount > 0 && successCount == 0 && failCount == 0) {
+        message = 'All videos already exist in your collection';
+        backgroundColor = Colors.blue;
       } else {
         message = 'Failed to add videos';
+        backgroundColor = Colors.red;
       }
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(message),
-          backgroundColor: successCount > 0 ? Colors.green : Colors.red,
-          duration: const Duration(seconds: 2),
+          backgroundColor: backgroundColor,
+          duration: const Duration(seconds: 3),
         ),
       );
 
-      if (successCount > 0) {
-        // Navigate back on success
+      if (successCount > 0 || (duplicateCount > 0 && failCount == 0)) {
+        // Navigate back on success or all duplicates
         Navigator.of(context).pop();
       }
     }

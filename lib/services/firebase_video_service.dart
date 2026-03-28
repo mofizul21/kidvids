@@ -43,6 +43,12 @@ class VideoService {
         throw Exception('Invalid YouTube URL');
       }
 
+      // Check if video already exists for this user
+      final existingVideo = await _findVideoByUrl(youtubeUrl);
+      if (existingVideo != null) {
+        throw Exception('This video has already been added');
+      }
+
       final docRef = await _getUserVideosCollection().add({
         'youtubeUrl': youtubeUrl,
         'videoId': videoId,
@@ -59,6 +65,24 @@ class VideoService {
       );
     } on FirebaseException catch (e) {
       throw Exception('Failed to add video: ${e.message}');
+    }
+  }
+
+  /// Find a video by URL to check for duplicates
+  Future<VideoItem?> _findVideoByUrl(String youtubeUrl) async {
+    try {
+      final querySnapshot = await _getUserVideosCollection()
+          .where('youtubeUrl', isEqualTo: youtubeUrl)
+          .limit(1)
+          .get();
+
+      if (querySnapshot.docs.isEmpty) {
+        return null;
+      }
+
+      return VideoItem.fromFirestore(querySnapshot.docs.first);
+    } on FirebaseException catch (e) {
+      throw Exception('Failed to check for duplicate: ${e.message}');
     }
   }
 
