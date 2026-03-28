@@ -1,4 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
 import '../models/video_item.dart';
 import 'auth_service.dart';
 
@@ -35,10 +37,38 @@ class VideoService {
     return snapshot.count ?? 0;
   }
 
+  /// Fetch video title and author from YouTube oEmbed API
+  Future<Map<String, String>> _fetchVideoData(String videoId) async {
+    try {
+      final url = Uri.parse(
+        'https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=$videoId&format=json',
+      );
+      final response = await http.get(url);
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        return {
+          'title': data['title'] as String? ?? 'YouTube Video',
+          'author': data['author_name'] as String? ?? 'YouTube Channel',
+        };
+      } else {
+        return {
+          'title': 'YouTube Video',
+          'author': 'YouTube Channel',
+        };
+      }
+    } catch (e) {
+      return {
+        'title': 'YouTube Video',
+        'author': 'YouTube Channel',
+      };
+    }
+  }
+
   /// Add a new video
   Future<VideoItem> addVideo(String youtubeUrl) async {
     try {
-      final videoId = _extractVideoId(youtubeUrl);
+      final videoId = VideoItem.extractVideoId(youtubeUrl);
       if (videoId.isEmpty) {
         throw Exception('Invalid YouTube URL');
       }
@@ -49,18 +79,23 @@ class VideoService {
         throw Exception('This video has already been added');
       }
 
+      // Fetch real title and channel from YouTube
+      final videoData = await _fetchVideoData(videoId);
+
       final docRef = await _getUserVideosCollection().add({
         'youtubeUrl': youtubeUrl,
         'videoId': videoId,
-        'title': 'My Video', // Default title, can be auto-generated
+        'title': videoData['title'],
+        'channelName': videoData['author'],
         'createdAt': FieldValue.serverTimestamp(),
       });
 
       return VideoItem(
         id: docRef.id,
-        title: 'My Video',
+        title: videoData['title']!,
         youtubeUrl: youtubeUrl,
         videoId: videoId,
+        channelName: videoData['author'],
         createdAt: DateTime.now(),
       );
     } on FirebaseException catch (e) {
@@ -140,18 +175,5 @@ class VideoService {
   Future<bool> hasMinimumVideos() async {
     final count = await getVideosCount();
     return count >= 2;
-  }
-
-  /// Extract video ID from YouTube URL
-  static String _extractVideoId(String url) {
-    // Handle multiple URL formats:
-    // https://www.youtube.com/shorts/VIDEO_ID
-    // https://youtu.be/VIDEO_ID
-    // https://www.youtube.com/watch?v=VIDEO_ID
-    final regex = RegExp(
-      r'(?:youtube\.com/shorts/|youtube\.com/watch\?v=|youtu\.be/)([a-zA-Z0-9_-]+)',
-    );
-    final match = regex.firstMatch(url);
-    return match?.group(1) ?? '';
   }
 }
